@@ -8,6 +8,8 @@ option go_package = "./first_proto;proto";
 service Greeter {
   rpc SayHello (HelloRequest) returns (HelloReply);
   rpc SayBye (ByeRequest) returns (ByeReply);
+
+  rpc StreamGreetings (HelloRequest) returns (stream HelloReply);
 }
 
 // Запрос

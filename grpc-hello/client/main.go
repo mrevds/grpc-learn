@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"io"
 	"log"
 	"time"
 
@@ -37,4 +38,19 @@ func main() {
 		log.Fatalf("could not say bye: %v", err)
 	}
 	log.Printf("Bye: %s", r2.GetMessage())
+
+	stream, err := c.StreamGreetings(ctx, &pb.HelloRequest{Name: "Denis", Surname: "Muratbayev", Age: 22})
+	if err != nil {
+		log.Fatalf("error while calling StreamGreetings: %v", err)
+	}
+	for {
+		res, err := stream.Recv()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			log.Fatalf("error while receiving: %v", err)
+		}
+		log.Printf("Stream recv : %v", res.GetMessage())
+	}
 }

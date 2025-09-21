@@ -32,6 +32,21 @@ func (s *greeterServer) SayBye(ctx context.Context, req *pb.ByeRequest) (*pb.Bye
 	}, nil
 }
 
+func (s *greeterServer) StreamGreetings(req *pb.HelloRequest, stream pb.Greeter_StreamGreetingsServer) error {
+	log.Printf("Stream request: %s, %s, age %d", req.GetName(), req.GetSurname(), req.GetAge())
+	messages := []string{
+		fmt.Sprintf("Hello %s", req.GetName()),
+		"How, are you?",
+		"Nice to meet you!",
+		"goodbye",
+	}
+	for _, msg := range messages {
+		if err := stream.Send(&pb.HelloReply{Message: msg}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 func main() {
 	// слушаем порт 50051
 	lis, err := net.Listen("tcp", ":50051")
