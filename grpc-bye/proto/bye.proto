@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package bye;
+
+option go_package = "grpc-bye/proto;proto";
+
+
+service ByeBye {
+    rpc SayBye (ByeRequest) returns (ByeReply);
+}
+
+message ByeRequest {
+    string name = 1;
+}
+
+message ByeReply {
+    string message = 1;
+}

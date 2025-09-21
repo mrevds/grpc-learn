@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package hello;
+
+option go_package = "./first_proto;proto";
+
+// Определим сервис
+service Greeter {
+  rpc SayHello (HelloRequest) returns (HelloReply);
+  rpc SayBye (ByeRequest) returns (ByeReply);
+}
+
+// Запрос
+message HelloRequest {
+  string name = 1;
+  string surname = 2;
+  int32 age = 3;
+}
+
+message ByeRequest {
+  string name = 1;
+  string surname = 2;
+  int32 age = 3;
+}
+
+// Ответ
+message HelloReply {
+  string message = 1;
+}
+
+message ByeReply {
+  string message = 1;
+}
